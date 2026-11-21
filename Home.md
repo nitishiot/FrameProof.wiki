@@ -6,9 +6,9 @@ Most converters throw the video track away. This one reads the screen, merges it
 
 In an illustrative case, the speaker says *"I have set this a little wider"* and never says a number, while the screen shows the value. (Invented example.) A transcript of that recording does not lose detail — it loses the substance. That single observation is why the tool exists, and why every figure it prints should be checked against the pixels it came from.
 
-| 19 / 19 | 79 |
-|---|---|
-| lectures delivered | errors found & fixed by seven independent verification layers |
+- **19 of 19 lectures**
+- **34,097 frames sampled to 13,538 kept**
+- **79 real errors found and fixed by seven independent verification layers**
 
 **Repository:** [github.com/nitishiot/FrameProof](https://github.com/nitishiot/FrameProof) · MIT licence
 
@@ -65,7 +65,7 @@ The input is a long screen recording: slides, documents, charts and live applica
 
 That second half is not a nicety. Figures, settings, dialog fields and labelled values often appear only on screen. And where speech and screen disagree on a number, both matter: Frameproof keeps both and names which one is authoritative, rather than silently preferring either.
 
-Dedupe is harder than it looks. A naive perceptual hash keys on the application's own clock and re-keeps every frame; masking the clock, status strips and the taskbar *before* hashing is what makes the reduction real.
+Dedupe is harder than it looks. A naive perceptual hash keys on the application's own clock and re-keeps every frame; masking the clock, status strips and the taskbar *before* hashing is what makes the reduction real. Across the delivered set: 34,097 frames sampled to 13,538 kept.
 
 ---
 
@@ -88,7 +88,7 @@ These are numbered because they are a real sequence — each stage consumes the 
 
 Any tool can produce a confident-looking document. The question is whether its numbers are real. The checks were deliberately built on *different mechanisms* rather than as a second opinion from the same model that wrote the document.
 
-Across the delivered set, seven independent layers found and fixed **79 real errors**. Most were not misread digits but misread *state*: whether a box is ticked, how many items a menu has, whether a mark on a chart is a line someone drew or a cursor guide that follows the mouse. No arithmetic check can see any of that, which is why a blind re-read by a second model, and a human spot-check, stay in the stack.
+Across the delivered set: **79 real errors found and fixed by seven independent verification layers**. Most were not misread digits but misread *state*: whether a box is ticked, how many items a menu has, whether a mark on a chart is a line someone drew or a cursor guide that follows the mouse. No arithmetic check can see any of that, which is why a blind re-read by a second model, and a human spot-check, stay in the stack.
 
 Two lessons generalise:
 
